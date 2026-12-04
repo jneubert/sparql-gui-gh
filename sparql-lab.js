@@ -125,7 +125,7 @@ var consumeUrl = function (yasqe, args) {
   var pageVars = {};
 
   // default settings
-  yasqe.options.sparql.endpoint = "http://zbw.eu/beta/sparql/stwv/query";
+  yasqe.options.sparql.endpoint = "https://pm20-sparql.toolforge.org/pm20/sparql";
 
   if (args) {
 
