@@ -52,23 +52,22 @@ This mechanism can be used for providing defaults in queries, which can be overr
 
 Example: The URL
 
-> https://sparql-lab.toolforge.org?queryRef=https://codeberg.org/api/v1/repos/jneubert/sparql-queries/contents/pm20/companies_colonial.rq&language=de
+> https://sparql-lab.toolforge.org?queryRef=https://api.github.com/repos/jneubert/skos-history/contents/sparql/added_concepts.rq&endpoint=https://zbw.eu/beta/sparql/stwv/query&language=de
 
 loads the query (shown below in abbreviated form) and replaces the value for the `?language` variable in the VALUES clause.
 
 ```
-select *
-where {
-  values ( ?language ) {
-    ( 'de' )
+SELECT *
+WHERE {
+  # parameters
+  VALUES ( ?versionHistoryGraph ?oldVersion ?newVersion ?language ) {
+      ( <http://zbw.eu/stw/version> undef undef "en" )
   }
-  
+
   # ...
 
-  optional {
-    ?pm20 schema:industry ?industry .
-  }
-  filter(lang(?industry) = ?language)
+  # restrict output to a certain language
+  FILTER ( lang(?prefLabel) = ?language )
 }
 ```
 
