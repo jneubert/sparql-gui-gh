@@ -1,21 +1,28 @@
-A SPARQL GUI for Queries from Github and other web repositories (Code used for SPARQL Lab)
+A SPARQL GUI for Queries from Codeberg, Github and other web repositories (Code used for SPARQL Lab)
 =============
 
 Load queries from repositories on the web into an IDE-like environment in your browser,
 execute them - and start modifying and playing with them.
 
-The __SPARQL Lab__ installation at __http://zbw.eu/beta/sparql-lab__ primarily
-aims at supporting [ZBW Labs](http://zbw.eu/labs) projects such as
-[sparql-queries](../../../sparql-queries) and
-[skos-history](https://github.com/jneubert/skos-history). Additionally, it is
-used in [STW Thesaurus for Economics Change Reports
-(beta)](http://zbw.eu/stw/version/8.14/changes).  Feel free to use the publicly
-available installation for other purposes - without any warranties.
+The __SPARQL Lab__ installation at __https://sparql-lab.toolforge.org__ is
+derived from the SPARQL Lab project developed in [ZBW Labs](http://zbw.eu/labs)
+at [ZBW - Leibniz Information Centre for
+Economics](https://www.zbw.eu/en) - see [code
+repository](https://github.com/zbw/sparql-gui-gh) and [blog
+article](https://zbw.eu/labs/en/blog/publishing-sparql-queries-live.html).
 
-This project provides mainly glue code. It makes heavy use
-of Laurens Rietveld's great [YASQE](http://yasqe.yasgui.org/) and
-[YASR](http://yasr.yasgui.org/) javascript libraries, part of his
-[YASGUI](http://yasgui.org) project.
+This project provides mainly glue code. It makes heavy use of Laurens
+Rietveld's great YASQE and YASR javascript libraries, part of his
+[YASGUI](https://github.com/TriplyDB/Yasgui) project, continued
+[here](https://github.com/rdfjs/Yasgui).
+
+Now it supports SPARQL queries on the [20th Century Press
+Archives](https://en.wikipedia.org/wiki/20th_Century_Press_Archives) (PM20)
+data and is continued by [WikiProjekt Pressearchiv](). Feel free to use the
+publicly available installation for other purposes - without any warranties.
+
+Tested with queries stored in Codeberg and Github
+repositories.
 
 ## URL arguments
 
@@ -29,12 +36,12 @@ queryRef | URL of a query on the web (no default). Works with GitHub API as in t
 hide     | With `hide=1`, the query pane is hidden from display (defaults to hide=0).
 
 Example: The URL
-> http://zbw.eu/beta/sparql-lab/?queryRef=https://api.github.com/repos/zbw/sparql-queries/contents/class_overview.rq&endpoint=http://data.nobelprize.org/sparql
+> https://sparql-lab.toolforge.org/?queryRef=https://codeberg.org/api/v1/repos/jneubert/sparql-queries/contents/class_overview.rq&endpoint=http://data.nobelprize.org/store/sparql
 
 retrieves and views the query stored at
-`https://github.com/zbw/sparql-queries/blob/master/class_overview.rq` 
-via the GitHub API and executes it on the
-endpoint `http://data.nobelprize.org/sparql`.
+`https://codeberg.org/jneubert/sparql-queries/src/branch/main/class_overview.rq` 
+via the Codeberg API and executes it on the
+endpoint `http://data.nobelprize.org/store/sparql` on the [nobelprize.org](https://www.nobelprize.org/) site.
 
 
 ## VALUES variable replacement in queries
@@ -45,22 +52,23 @@ This mechanism can be used for providing defaults in queries, which can be overr
 
 Example: The URL
 
-> http://zbw.eu/beta/sparql-lab/?queryRef=https://api.github.com/repos/jneubert/skos-history/contents/sparql/added_concepts.rq&language=de
+> https://sparql-lab.toolforge.org?queryRef=https://codeberg.org/api/v1/repos/jneubert/sparql-queries/contents/pm20/companies_colonial.rq&language=de
 
-loads the query (shown below in a heavily abbreviated form) and replaces the value for the `?language` variable in the VALUES clause.
+loads the query (shown below in abbreviated form) and replaces the value for the `?language` variable in the VALUES clause.
 
 ```
-SELECT *
-WHERE {
-  # parameters
-  VALUES ( ?versionHistoryGraph ?oldVersion ?newVersion ?language ) {
-      ( <http://zbw.eu/stw/version> undef undef "en" )
+select *
+where {
+  values ( ?language ) {
+    ( 'de' )
   }
-
-  # ...
   
-  # restrict output to a certain language
-  FILTER ( lang(?prefLabel) = ?language )  
+  # ...
+
+  optional {
+    ?pm20 schema:industry ?industry .
+  }
+  filter(lang(?industry) = ?language)
 }
 ```
 
@@ -68,7 +76,7 @@ WHERE {
 
 When the datasets addressed in a query are not available through public endpoints, cached result files can be provided instead of interactively executed queries.
 
-The functionality is available via the URI "/result", e.g., __http://zbw.eu/beta/sparql-lab/result__
+The functionality is available via the URI "/result", e.g., __https://sparql-lab.toolforge.org/result__
 
 
 ## URL arguments
@@ -80,7 +88,7 @@ Argument | Description
 queryRef | URL of a sparql-json result on the web (no default). Works with GitHub API as in the example below, and presumably with other public repository URLs (CORS on the repository server required).
 
 Example: The URL
-> http://zbw.eu/beta/sparql-lab/result?resultRef=https://api.github.com/repos/zbw/sparql-queries/contents/wikidata/results/count_persons_by_wp_language.wikidata_2016-11-07.json
+> https://sparql-lab.toolforge.org?resultRef=https://api.github.com/repos/zbw/sparql-queries/contents/wikidata/results/count_persons_by_wp_language.wikidata_2016-11-07.json
 
 retrieves and views the result stored at
 `https://github.com/zbw/sparql-queries/blob/master/wikidata/results/count_persons_by_wp_language.wikidata_2016-11-07.json` 
