@@ -75,7 +75,7 @@ WHERE {
 
 When the datasets addressed in a query are not available through public endpoints, cached result files can be provided instead of interactively executed queries.
 
-The functionality is available via the URI "/result", e.g., __https://sparql-lab.toolforge.org/result__
+The functionality is available via the URI "/result.html", e.g., __https://sparql-lab.toolforge.org/result.html__
 
 
 ## URL arguments
@@ -87,7 +87,7 @@ Argument | Description
 queryRef | URL of a sparql-json result on the web (no default). Works with GitHub API as in the example below, and presumably with other public repository URLs (CORS on the repository server required).
 
 Example: The URL
-> https://sparql-lab.toolforge.org?resultRef=https://api.github.com/repos/zbw/sparql-queries/contents/wikidata/results/count_persons_by_wp_language.wikidata_2016-11-07.json
+> https://sparql-lab.toolforge.org/result.html?resultRef=https://api.github.com/repos/zbw/sparql-queries/contents/wikidata/results/count_persons_by_wp_language.wikidata_2016-11-07.json
 
 retrieves and views the result stored at
 `https://github.com/zbw/sparql-queries/blob/master/wikidata/results/count_persons_by_wp_language.wikidata_2016-11-07.json` 
