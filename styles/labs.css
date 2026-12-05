@@ -1,0 +1,24 @@
+img.thumbnail {
+  float: left;
+  width: 100px;
+  height: 78px;
+  margin-right: 15px;
+  margin-bottom: 10px;
+}
+
+div.app {
+  clear:left;
+  margin-top:20px;
+}
+
+#about {
+  font-size: 85%;
+  padding-left: 34px;
+  margin-bottom: 2em;
+  margin-top: 20px;
+}
+
+.zbw-blue-line {
+  height: 5px !important;
+}
+
